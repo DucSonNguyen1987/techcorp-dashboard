@@ -1,13 +1,31 @@
-import './App.css'
+// Import des modules necessaires
+import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
 
-function App() {
+// Import des pages
+import Dashboard from './pages/DashBoard';
+import Tools from './pages/Tools';
+import Analytics from './pages/Analitycs';
+import Settings from './pages/Settings';
+
+// Composant principal de l'application
+// Configure le router et définit les routes vers chaque page
+export default function App() {
 
   return (
-     <h1 className="font-sans text-3xl text-pink-500">
-      Tailwind fonctionne 🎉
-    </h1>
+    <Router>
+      <Routes>
+        {/* Route vers Dashboard */}
+        <Route path="/" element={<Dashboard/>} />
+        {/* Route vers Tools */}
+        <Route path="/tools" element={<Tools/>} />
+        {/* Route vers Analytics */}
+        <Route path="/analytics" element={<Analytics/>} />
+        {/* Route vers Settings */}
+        <Route path="/settings" element={<Settings/>} />
 
-  )
+      </Routes>
+    </Router>
+
+  );
 }
 
-export default App
