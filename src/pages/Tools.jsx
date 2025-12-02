@@ -1,7 +1,20 @@
 import Layout from '../components/Layout';
+import { useEffect, useState } from 'react';
 
 // Page Tools : liste détaillée des outils internes avec recherche et filtres
 export default function Tools() {
+  // Etat local pour stocker les outils récupérés depuis l'API
+  const [tools, setTools] = useState([]);
+
+  // Chargement des datas au montage du composant
+  useEffect(()=>{
+    fetch("https://tt-jsonserver-01.alt-tools.tech/tools")
+    .then((res)=> res.json())
+    .then((data)=> setTools(data))
+    .catch((err)=> console.log("Erreur de chargement:", err));
+  }, []);
+
+
   return (
     <Layout>
       {/* Titre principal */}
@@ -37,33 +50,18 @@ export default function Tools() {
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
-            <tr>
-              <td className="px-4 py-2 text-white">Slack</td>
-              <td className="px-4 py-2">Communication</td>
-              <td className="px-4 py-2">Active</td>
-              <td className="px-4 py-2">€500</td>
-            </tr>
-            <tr>
-              <td className="px-4 py-2 text-white">Jira</td>
-              <td className="px-4 py-2">Tech</td>
-              <td className="px-4 py-2">Active</td>
-              <td className="px-4 py-2">€750</td>
-            </tr>
-            <tr>
-              <td className="px-4 py-2 text-white">Salesforce</td>
-              <td className="px-4 py-2">Sales</td>
-              <td className="px-4 py-2">Pending Update</td>
-              <td className="px-4 py-2">€1,200</td>
-            </tr>
-            <tr>
-              <td className="px-4 py-2 text-white">Workday</td>
-              <td className="px-4 py-2">HR</td>
-              <td className="px-4 py-2">Active</td>
-              <td className="px-4 py-2">€900</td>
-            </tr>
+            {tools.map((tool) => (
+              <tr key={tool.id}>
+                <td className="px-4 py-2 text-white">{tool.name}</td>
+                <td className="px-4 py-2">{tool.department}</td>
+                <td className="px-4 py-2">{tool.status}</td>
+                <td className="px-4 py-2">{tool.cost}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+
     </Layout>
   );
 }

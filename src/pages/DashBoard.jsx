@@ -1,43 +1,26 @@
 import Layout from "../components/Layout";
 import KpiCard from "../components/KpiCard";
-
-// Données dynamiques pour les KPI Cards
-const kpis = [
-  {
-    label: "Monthly Budget",
-    value: "€28,750 / €30k",
-    sub: "+12% from last month",
-    gradient: "from-pink-500 via-purple-500 to-blue-500",
-  },
-  {
-    label: "Active Tools",
-    value: "12 / 15",
-    sub: "3 pending updates",
-    gradient: "from-green-500 to-emerald-500",
-  },
-  {
-    label: "Departments",
-    value: "8",
-    sub: "HR, Finance, Tech, Sales...",
-    gradient: "from-yellow-500 to-orange-500",
-  },
-  {
-    label: "Cost per User",
-    value: "€120",
-    sub: "Down 5% this quarter",
-    gradient: "from-blue-500 to-cyan-500",
-  },
-];
-
-// Données dynamiques pour le tableau des outils
-const tools = [
-  { name: "Slack", department: "Communication", status: "Active", cost: "€500" },
-  { name: "Jira", department: "Tech", status: "Active", cost: "€750" },
-  { name: "Salesforce", department: "Sales", status: "Pending Update", cost: "€1,200" },
-  { name: "Workday", department: "HR", status: "Active", cost: "€900" },
-];
+import { useEffect, useState } from "react";
 
 export default function Dashboard() {
+  // Etat local pour stocker les KPI et les outils
+  const [kpis, setKpis] = useState([]);
+  const [tools, setTools]= useState([]);
+
+  // Chargement des datas au montage
+  useEffect(()=>{
+    // Récupération des KPIs
+    fetch("https://tt-jsonserver-01.alt-tools.tech/kpis")
+    .then((res)=> res.json())
+    .then((data)=> setKpis(data))
+    .catch((err)=> console.log("Erreur KPI:", err));
+
+    fetch("https://tt-jsonserver-01.alt-tools.tech/tools")
+    .then((res)=> res.json())
+    .then((data)=> setTools(data))
+    .catch((err)=> console.log("Erreur Tools:", err));
+  }, []);
+
   return (
     <Layout>
       {/* Titre principal */}
@@ -47,9 +30,9 @@ export default function Dashboard() {
 
       {/* Section KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {kpis.map((kpi, index) => (
+        {kpis.map((kpi) => (
           <KpiCard
-            key={index}
+            key={kpi.id}
             label={kpi.label}
             value={kpi.value}
             sub={kpi.sub}
