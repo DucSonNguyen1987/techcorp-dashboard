@@ -2,10 +2,10 @@
 import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
 
 // Import des pages
-import Dashboard from './pages/DashBoard';
-import Tools from './pages/Tools';
-import Analytics from './pages/Analitycs';
-import Settings from './pages/Settings';
+import Dashboard from './pages/Dashboard.jsx';
+import Tools from './pages/Tools.jsx';
+import Analytics from './pages/Analitycs.jsx';
+import Settings from './pages/Settings.jsx';
 
 // Composant principal de l'application
 // Configure le router et définit les routes vers chaque page

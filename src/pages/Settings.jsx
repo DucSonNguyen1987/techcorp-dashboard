@@ -29,7 +29,7 @@ export default function Settings () {
                     <h2 className='text-sm font-medium text-gray-300 mb-2'>
                         Notifications
                     </h2>
-                    <label className='fle items-center gap-2 text-sm test-gray-300'>
+                    <label className='flex items-center gap-2 text-sm text-gray-300'>
                         <input type='checkbox' className='rounded bg-white/5' defaultChecked />
                         Enabled email notifications
                     </label>
@@ -44,7 +44,7 @@ export default function Settings () {
                     <h2 className='text-sm font-medium text-gray-300 mb-2'>
                         language
                     </h2>
-                    <select className='px-3 py-2 rounded-md bg-white/5 text-sm text-white focus: outline-none focus: ring-1 focus:ring-white/20'>
+                    <select className='px-3 py-2 rounded-md bg-white/5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-white/20'>
                         <option>English</option>
                         <option>Français</option>
                         <option>Deutsch</option>

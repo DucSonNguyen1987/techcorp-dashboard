@@ -1,13 +1,10 @@
 import Header from "./Header";
 
-// Layout global : inclut le Header et définit la zone centrale pour les pages
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-neutral-950 text-gray-200">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white font-sans">
       <Header />
-      <main className="mx-auto max-w-7xl px-4 py-6">
-        {children}
-      </main>
+      <main className="max-w-7xl mx-auto px-6 py-10">{children}</main>
     </div>
   );
 }
