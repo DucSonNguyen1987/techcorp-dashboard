@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-// Import des composants Recharts pour les graphiques
+// Import des composants Recharts
 import {
   LineChart,
   Line,
@@ -16,14 +16,13 @@ import {
 } from "recharts";
 
 export default function Analytics() {
-  // État local pour stocker les données analytics
   const [analytics, setAnalytics] = useState(null);
 
-  // Charger les données depuis l'API au montage du composant
+  // Charger les données depuis l'API
   useEffect(() => {
     fetch("https://tt-jsonserver-01.alt-tools.tech/analytics")
       .then((res) => res.json())
-      .then((data) => setAnalytics(data)) // Mettre à jour l'état avec les données reçues
+      .then((data) => setAnalytics(data))
       .catch((err) => console.error("Erreur Analytics :", err));
   }, []);
 
@@ -33,17 +32,18 @@ export default function Analytics() {
   return (
     <Layout>
       {/* Titre de la page */}
-      <h1 className="text-2xl font-semibold text-white mb-6">Analytics</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">
+        Analytics
+      </h1>
 
-      {/* Affichage conditionnel : message si les données ne sont pas encore chargées */}
+      {/* Affichage conditionnel */}
       {!analytics ? (
-        <p className="text-gray-400">Chargement des données...</p>
+        <p className="text-gray-500 dark:text-gray-400">Chargement des données...</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Carte 1 : Graphique des dépenses mensuelles */}
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <h2 className="text-sm font-medium text-gray-300 mb-2">
+          {/* Carte 1 : Dépenses mensuelles */}
+          <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 shadow-md transition hover:scale-[1.02] duration-300">
+            <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Monthly Expenses Trend
             </h2>
             <div className="h-64">
@@ -60,15 +60,10 @@ export default function Analytics() {
                     },
                   ]}
                 >
-                  {/* Grille */}
                   <CartesianGrid strokeDasharray="3 3" stroke="#444" />
-                  {/* Axe X */}
-                  <XAxis dataKey="month" stroke="#ccc" />
-                  {/* Axe Y */}
-                  <YAxis stroke="#ccc" />
-                  {/* Info-bulle */}
+                  <XAxis dataKey="month" stroke="#888" />
+                  <YAxis stroke="#888" />
                   <Tooltip />
-                  {/* Ligne représentant les coûts */}
                   <Line
                     type="monotone"
                     dataKey="cost"
@@ -80,9 +75,9 @@ export default function Analytics() {
             </div>
           </div>
 
-          {/* Carte 2 : Graphique répartition des utilisateurs actifs vs inactifs */}
-          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-            <h2 className="text-sm font-medium text-gray-300 mb-2">
+          {/* Carte 2 : Répartition utilisateurs */}
+          <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 shadow-md transition hover:scale-[1.02] duration-300">
+            <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Active vs Total Users
             </h2>
             <div className="h-64">
@@ -108,7 +103,6 @@ export default function Analytics() {
                     outerRadius={80}
                     label
                   >
-                    {/* Couleurs des parts du camembert */}
                     {[
                       analytics.cost_analytics.active_users,
                       analytics.cost_analytics.total_users -

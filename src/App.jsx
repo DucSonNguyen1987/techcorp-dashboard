@@ -4,7 +4,7 @@ import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
 // Import des pages
 import Dashboard from './pages/Dashboard.jsx';
 import Tools from './pages/Tools.jsx';
-import Analytics from './pages/Analitycs.jsx';
+import Analytics from './pages/Analytics.jsx';
 import Settings from './pages/Settings.jsx';
 
 // Composant principal de l'application
