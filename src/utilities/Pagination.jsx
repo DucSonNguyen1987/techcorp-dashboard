@@ -1,5 +1,5 @@
 export default function Pagination({ currentPage, totalItems, itemsPerPage, onPageChange }) {
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(totalItems / (itemsPerPage || 1)));
 
   return (
     <div className="flex gap-2 mt-4 justify-center">

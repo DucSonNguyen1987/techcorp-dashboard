@@ -4,7 +4,7 @@ import KpiCard from "../components/KpiCard";
 import StatusBadge from "../components/StatusBadge";
 import ActionDropdown from "../utilities/ActionDropdown";
 import Pagination from "../utilities/Pagination";
-import { sortTools } from "../utilities/sortTools";
+import { sortTools } from "../utilities/SortTools";
 //import { variationPercentage } from "../utilities/variationPercentage";
 
 export default function Dashboard() {
